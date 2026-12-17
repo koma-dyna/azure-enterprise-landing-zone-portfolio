@@ -1,0 +1,70 @@
+name: Terraform Drift Detection
+
+on:
+  schedule:
+    - cron: "15 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  plan:
+    name: Terraform Plan
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    env:
+      ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      ARM_USE_OIDC: "true"
+      ARM_USE_AZUREAD: "true"
+      ARM_USE_CLI: "false"
+
+    defaults:
+      run:
+        working-directory: terraform
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+
+      - name: Terraform Init
+        run: terraform init -input=false -lockfile=readonly -backend-config="use_cli=false"
+
+      - name: Detect Configuration Drift
+        shell: bash
+        run: |
+          set +e
+
+          terraform plan -input=false -lock-timeout=60s -detailed-exitcode
+
+          result=$?
+
+          case $result in
+            0)
+              echo "No configuration drift detected."
+              ;;
+            1)
+              echo "::error::Terraform execution failed."
+              exit 1
+              ;;
+            2)
+              echo "::error::Infrastructure changes detected."
+              exit 1
+              ;;
+            *)
+              echo "::error::Unexpected Terraform exit code: $result"
+              exit 1
+              ;;
+          esac
