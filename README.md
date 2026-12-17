@@ -1,6 +1,6 @@
-# Azure Enterprise Landing Zone
+﻿# Azure Enterprise Landing Zone
 
-**LAB01 · Cloud & DevOps Engineering Portfolio**
+**LAB01 Â· Cloud & DevOps Engineering Portfolio**
 
 A Terraform-managed Azure infrastructure foundation based on a fictional manufacturing enterprise moving towards a cloud-first operating model. The project combines network architecture, infrastructure as code, cloud governance and passwordless automation in a cost-conscious training environment.
 
@@ -81,28 +81,28 @@ Each spoke is peered with the hub. NSGs on the application and data subnets allo
 
 ```text
 .
-├── .github/workflows/
-│   ├── terraform-ci.yml
-│   ├── terraform-plan.yml
-│   └── terraform-drift.yml
-├── docs/
-│   └── LAB01-Handover.md
-└── terraform/
-    ├── modules/spoke/
-    │   ├── main.tf
-    │   ├── variables.tf
-    │   └── outputs.tf
-    ├── backend.tf
-    ├── governance.tf
-    ├── main.tf
-    ├── moved.tf
-    ├── outputs.tf
-    ├── peering.tf
-    ├── providers.tf
-    ├── security.tf
-    ├── spokes.tf
-    ├── variables.tf
-    └── .terraform.lock.hcl
+â”œâ”€â”€ examples/workflows/
+â”‚   â”œâ”€â”€ terraform-ci.yml
+â”‚   â”œâ”€â”€ terraform-plan.yml
+â”‚   â””â”€â”€ terraform-drift.yml
+â”œâ”€â”€ docs/
+â”‚   â””â”€â”€ LAB01-Handover.md
+â””â”€â”€ terraform/
+    â”œâ”€â”€ modules/spoke/
+    â”‚   â”œâ”€â”€ main.tf
+    â”‚   â”œâ”€â”€ variables.tf
+    â”‚   â””â”€â”€ outputs.tf
+    â”œâ”€â”€ backend.tf
+    â”œâ”€â”€ governance.tf
+    â”œâ”€â”€ main.tf
+    â”œâ”€â”€ moved.tf
+    â”œâ”€â”€ outputs.tf
+    â”œâ”€â”€ peering.tf
+    â”œâ”€â”€ providers.tf
+    â”œâ”€â”€ security.tf
+    â”œâ”€â”€ spokes.tf
+    â”œâ”€â”€ variables.tf
+    â””â”€â”€ .terraform.lock.hcl
 ```
 
 ## Automation workflows
@@ -113,7 +113,7 @@ Each spoke is peered with the hub. NSGs on the application and data subnets allo
 | Terraform Plan | Manual, main | Authenticated plan against Azure and remote state |
 | Terraform Drift Detection | Daily at 06:15 UTC, manual | Scheduled plan; reports proposed changes or execution failures |
 
-Changes follow a feature branch → pull request → CI → merge → plan review → authorized local apply process. Scheduled checks do not automatically remediate infrastructure. A non-empty plan can indicate drift or intended changes that have not yet been applied.
+Changes follow a feature branch â†’ pull request â†’ CI â†’ merge â†’ plan review â†’ authorized local apply process. Scheduled checks do not automatically remediate infrastructure. A non-empty plan can indicate drift or intended changes that have not yet been applied.
 
 ## Working with the lab
 
@@ -156,3 +156,16 @@ Do not commit state files, state backups, saved plans, credentials or provider c
 See [LAB01 technical handover](docs/LAB01-Handover.md) for additional architecture and implementation details.
 
 This is a training implementation of a landing-zone foundation, not a production enterprise migration. Future labs build on this architecture with application workloads, private service connectivity, monitoring and additional operational controls.
+
+
+## Portfolio Edition
+
+This repository is a public portfolio snapshot.
+
+Azure deployment workflows are provided as inactive examples
+under examples/workflows.
+
+Before deploying, configure your own Azure subscription,
+remote state storage, identities and environment variables.
+Replace REPLACE_WITH_STORAGE_ACCOUNT in backend.tf.
+

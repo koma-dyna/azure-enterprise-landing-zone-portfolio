@@ -1,7 +1,7 @@
 terraform {
   backend "azurerm" {
     resource_group_name  = "rg-lab01-management"
-    storage_account_name = "stlabtf41654575c54d"
+    storage_account_name = "REPLACE_WITH_STORAGE_ACCOUNT"
     container_name       = "tfstate"
     key                  = "lab01.tfstate"
 
@@ -9,3 +9,4 @@ terraform {
     use_cli          = true
   }
 }
+
